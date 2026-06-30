@@ -1,0 +1,275 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>NutriFit Performance Hub v2.0</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        cyberdark: '#0a0a0a',
+                        carddark: '#141414',
+                        cybergreen: '#39ff14',
+                        cyberamber: '#f59e0b',
+                    },
+                    fontFamily: {
+                        montserrat: ['Montserrat', 'sans-serif'],
+                        inter: ['Inter', 'sans-serif'],
+                    }
+                }
+            }
+        }
+    </script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Montserrat:wght@600;700;800&family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@24,400,0,0&display=swap" rel="stylesheet">
+    
+    <style>
+        body {
+            background-color: #0a0a0a;
+            font-family: 'Inter', sans-serif;
+            color: #e5e7eb;
+            -webkit-tap-highlight-color: transparent;
+        }
+        .active-tab {
+            color: #39ff14;
+            border-bottom: 2px solid #39ff14;
+        }
+    </style>
+</head>
+<body class="bg-cyberdark min-h-screen flex flex-col justify-between max-w-md mx-auto shadow-2xl relative border-x border-zinc-900">
+
+    <div id="screenSelection" class="absolute inset-0 bg-cyberdark z-50 p-6 flex flex-col justify-center">
+        <div class="text-center mb-8">
+            <h1 class="font-montserrat text-2xl font-black text-white tracking-tight">NUTRIFIT <span class="text-cybergreen">HUB</span></h1>
+            <p class="text-xs text-zinc-400 mt-1">Selecione um perfil de atleta para acessar</p>
+        </div>
+        
+        <div class="space-y-3 id='profileGrid'">
+            <button onclick="selectProfile(0)" class="w-full text-left bg-carddark border border-zinc-800 p-4 rounded-2xl flex items-center justify-between hover:border-cybergreen/50 transition-all">
+                <div class="flex items-center gap-3">
+                    <div class="w-10 h-10 rounded-full bg-cybergreen/20 flex items-center justify-center font-bold text-cybergreen">JO</div>
+                    <div>
+                        <h3 class="font-bold text-sm text-white">Joilson</h3>
+                        <p class="text-[11px] text-zinc-400">51 anos • 90,6 kg</p>
+                    </div>
+                </div>
+                <span class="material-symbols-outlined text-zinc-600">chevron_right</span>
+            </button>
+
+            <button onclick="selectProfile(1)" class="w-full text-left bg-carddark border border-zinc-800 p-4 rounded-2xl flex items-center justify-between hover:border-cybergreen/50 transition-all">
+                <div class="flex items-center gap-3">
+                    <div class="w-10 h-10 rounded-full bg-pink-500/20 flex items-center justify-center font-bold text-pink-400">KE</div>
+                    <div>
+                        <h3 class="font-bold text-sm text-white">Kédina</h3>
+                        <p class="text-[11px] text-zinc-400">43 anos • 71,6 kg</p>
+                    </div>
+                </div>
+                <span class="material-symbols-outlined text-zinc-600">chevron_right</span>
+            </button>
+
+            <button onclick="selectProfile(2)" class="w-full text-left bg-carddark border border-zinc-800 p-4 rounded-2xl flex items-center justify-between hover:border-cybergreen/50 transition-all">
+                <div class="flex items-center gap-3">
+                    <div class="w-10 h-10 rounded-full bg-blue-500/20 flex items-center justify-center font-bold text-blue-400">KG</div>
+                    <div>
+                        <h3 class="font-bold text-sm text-white">Kégina</h3>
+                        <p class="text-[11px] text-zinc-400">25 anos • 89,9 kg</p>
+                    </div>
+                </div>
+                <span class="material-symbols-outlined text-zinc-600">chevron_right</span>
+            </button>
+
+            <button onclick="selectProfile(3)" class="w-full text-left bg-carddark border border-zinc-800 p-4 rounded-2xl flex items-center justify-between hover:border-cybergreen/50 transition-all">
+                <div class="flex items-center gap-3">
+                    <div class="w-10 h-10 rounded-full bg-purple-500/20 flex items-center justify-center font-bold text-purple-400">KH</div>
+                    <div>
+                        <h3 class="font-bold text-sm text-white">Keilha</h3>
+                        <p class="text-[11px] text-zinc-400">17 anos • 87,6 kg</p>
+                    </div>
+                </div>
+                <span class="material-symbols-outlined text-zinc-600">chevron_right</span>
+            </button>
+
+            <button onclick="selectProfile(4)" class="w-full text-left bg-carddark border border-zinc-800 p-4 rounded-2xl flex items-center justify-between hover:border-cybergreen/50 transition-all">
+                <div class="flex items-center gap-3">
+                    <div class="w-10 h-10 rounded-full bg-amber-500/20 flex items-center justify-center font-bold text-amber-400">JU</div>
+                    <div>
+                        <h3 class="font-bold text-sm text-white">Júlia</h3>
+                        <p class="text-[11px] text-zinc-400">15 anos • 64,9 kg</p>
+                    </div>
+                </div>
+                <span class="material-symbols-outlined text-zinc-600">chevron_right</span>
+            </button>
+        </div>
+    </div>
+
+    <div id="appMainInterface" class="flex-1 flex flex-col hidden h-screen overflow-hidden">
+        
+        <header class="p-4 bg-carddark border-b border-zinc-900 flex items-center justify-between">
+            <button onclick="backToSelection()" class="flex items-center gap-1 text-xs text-zinc-400 bg-zinc-900 px-2.5 py-1.5 rounded-xl border border-zinc-800">
+                <span class="material-symbols-outlined text-sm">arrow_back</span> Voltar
+            </button>
+            <div class="text-right">
+                <h2 id="headerName" class="font-montserrat font-bold text-white text-base">Atleta</h2>
+                <p id="headerAge" class="text-[10px] text-zinc-400">00 anos</p>
+            </div>
+        </header>
+
+        <div class="bg-amber-950/40 border-b border-amber-900/60 p-2.5 px-4 flex items-start gap-2.5">
+            <span class="material-symbols-outlined text-cyberamber text-lg shrink-0 mt-0.5">warning</span>
+            <p class="text-[11px] text-amber-200 leading-tight">
+                <strong class="text-white">Atenção:</strong> A última refeição do dia deve ser realizada entre <span class="underline">3h e 4h antes de dormir</span>.
+            </p>
+        </div>
+
+        <nav class="bg-carddark flex border-b border-zinc-900 text-center font-montserrat text-xs font-bold text-zinc-400">
+            <button onclick="switchTab('data')" id="tabBtn-data" class="flex-1 py-3 active-tab">Dados</button>
+            <button onclick="switchTab('diet')" id="tabBtn-diet" class="flex-1 py-3">Dieta</button>
+            <button onclick="switchTab('workout')" id="tabBtn-workout" class="flex-1 py-3">Treino</button>
+        </nav>
+
+        <div class="flex-1 overflow-y-auto p-4 space-y-4 pb-20">
+            
+            <div id="panel-data" class="tab-panel space-y-4">
+                <div class="bg-carddark border border-zinc-900 p-4 rounded-2xl space-y-3">
+                    <h3 class="text-xs font-bold text-zinc-400 uppercase tracking-wider font-montserrat">Dados Antropométricos</h3>
+                    <div class="grid grid-cols-2 gap-2 text-center text-sm">
+                        <div class="bg-zinc-900/60 p-2.5 rounded-xl border border-zinc-950"><span class="text-[10px] block text-zinc-500">Altura</span><b class="text-white text-base" id="valHeight">0.0m</b></div>
+                        <div class="bg-zinc-900/60 p-2.5 rounded-xl border border-zinc-950"><span class="text-[10px] block text-zinc-500">Peso Corporal</span><b class="text-white text-base" id="valWeight">0.0kg</b></div>
+                        <div class="bg-zinc-900/60 p-2.5 rounded-xl border border-zinc-950"><span class="text-[10px] block text-zinc-500">Pescoço</span><b class="text-white text-base" id="valNeck">0cm</b></div>
+                        <div class="bg-zinc-900/60 p-2.5 rounded-xl border border-zinc-950"><span class="text-[10px] block text-zinc-500">Cintura</span><b class="text-white text-base" id="valWaist">0cm</b></div>
+                        <div class="bg-zinc-900/60 p-2.5 rounded-xl border border-zinc-950 col-span-2"><span class="text-[10px] block text-zinc-500">Quadril</span><b class="text-white text-base" id="valHip">0cm</b></div>
+                    </div>
+                    <div class="text-[10px] text-zinc-500 text-center mt-2" id="valDate">Data do Registro: --/--/----</div>
+                </div>
+
+                <div class="bg-carddark border border-zinc-900 p-4 rounded-2xl space-y-3">
+                    <h3 class="text-xs font-bold text-zinc-400 uppercase tracking-wider font-montserrat">Alvos e Metas Diárias</h3>
+                    <div class="grid grid-cols-2 gap-2 text-xs">
+                        <div class="bg-zinc-900/40 p-3 rounded-xl border border-zinc-900/60 flex items-center gap-2">
+                            <span class="material-symbols-outlined text-blue-400 text-lg">water_drop</span>
+                            <div><span class="text-[9px] block text-zinc-500">Água Mínima</span><b class="text-white text-sm" id="metaWater">0L</b></div>
+                        </div>
+                        <div class="bg-zinc-900/40 p-3 rounded-xl border border-zinc-900/60 flex items-center gap-2">
+                            <span class="material-symbols-outlined text-green-400 text-lg">eco</span>
+                            <div><span class="text-[9px] block text-zinc-500">Fibras Diárias</span><b class="text-white text-sm" id="metaFiber">0 colheres</b></div>
+                        </div>
+                    </div>
+                    
+                    <div class="bg-zinc-950 p-3 rounded-xl border border-zinc-900 grid grid-cols-3 gap-2 text-center font-mono text-[11px]">
+                        <div class="bg-red-950/30 border border-red-900/50 p-1.5 rounded-lg text-red-400"><span class="block text-[8px] text-zinc-500 uppercase font-sans">Proteína</span><b id="metaProt">0g</b></div>
+                        <div class="bg-amber-950/30 border border-amber-900/50 p-1.5 rounded-lg text-amber-400"><span class="block text-[8px] text-zinc-500 uppercase font-sans">Carboidrato</span><b id="metaCarbo">0g</b></div>
+                        <div class="bg-emerald-950/30 border border-emerald-900/50 p-1.5 rounded-lg text-emerald-400"><span class="block text-[8px] text-zinc-500 uppercase font-sans">Gordura</span><b id="metaGord">0g</b></div>
+                    </div>
+                </div>
+            </div>
+
+            <div id="panel-diet" class="tab-panel hidden space-y-3">
+                <div id="dietContainer" class="space-y-3">
+                    </div>
+            </div>
+
+            <div id="panel-workout" class="tab-panel hidden space-y-4">
+                
+                <div class="bg-blue-950/30 border border-blue-900/50 p-3 rounded-xl flex items-start gap-2.5">
+                    <span class="material-symbols-outlined text-blue-400 text-lg shrink-0">info</span>
+                    <p class="text-[11px] text-blue-200 leading-tight">
+                        <strong class="text-white">Dica de Segurança:</strong> Nunca estique totalmente os braços, joelhos ou punhos durante os movimentos. Mantenha uma pequena dobra protetora.
+                    </p>
+                </div>
+
+                <div class="flex bg-zinc-900 p-1 rounded-xl gap-1 text-center font-montserrat text-[11px] font-bold">
+                    <button onclick="switchWorkoutLetter('A')" id="btnW-A" class="flex-1 py-1.5 rounded-lg bg-cybergreen text-black">TREINO A</button>
+                    <button onclick="switchWorkoutLetter('B')" id="btnW-B" class="flex-1 py-1.5 rounded-lg text-zinc-400">TREINO B</button>
+                    <button onclick="switchWorkoutLetter('C')" id="btnW-C" class="flex-1 py-1.5 rounded-lg text-zinc-400">TREINO C</button>
+                </div>
+
+                <div class="bg-zinc-950 px-2 py-1 rounded-lg text-center border border-zinc-900">
+                    <span id="lblWorkoutFocusName" class="text-xs font-bold text-white uppercase tracking-wide font-montserrat">Peito, Tríceps e Ombros</span>
+                </div>
+
+                <div id="workoutExercisesList" class="space-y-3">
+                    </div>
+            </div>
+
+        </div>
+    </div>
+
+    <script>
+        const DATASET = [
+            {
+                name: "Joilson", age: 51, date: "02/06/2026",
+                height: "1,70m", weight: "90,6kg", neck: "43cm", waist: "107cm", hip: "103cm",
+                water: "3,5L", prot: "160g", carbo: "280g", gord: "85g", fibers: "3 colheres rasas",
+                meals: [
+                    { title: "Café da manhã", items: "3 ovos + Cuscuz 180g ou Tapioca 90g ou Pão 110g ou Batata Doce 220g ou Macaxeira 180g + 150g fruta + café/chá" },
+                    { title: "Almoço", items: "160g Frango ou 160g Carne ou 190g Peixe ou 3 ovos + Cuscuz 200g ou Arroz 220g ou Batata Doce 240g ou Macaxeira 180g + salada + 1 colher azeite" },
+                    { title: "Jantar", items: "160g Frango ou 160g Carne ou 190g Peixe ou 5 ovos + Cuscuz 200g ou Arroz 220g ou Batata Doce 240g ou Macaxeira 180g + 3 colheres rasas fibras + 1 colher azeite" }
+                ]
+            },
+            {
+                name: "Kédina", age: 43, date: "02/06/2026",
+                height: "1,45m", weight: "71,6kg", neck: "38cm", waist: "97cm", hip: "106cm",
+                water: "2,5L", prot: "120g", carbo: "200g", gord: "65g", fibers: "2 colheres rasas",
+                meals: [
+                    { title: "Café da manhã", items: "2 ovos + Cuscuz 100g ou Tapioca 50g ou Pão 55g ou Batata Doce 120g ou Macaxeira 100g + 150g fruta" },
+                    { title: "Almoço", items: "135g Frango ou 135g Carne ou 150g Peixe ou 4 ovos + Cuscuz 110g ou Batata Doce 135g ou Macaxeira 110g + salada + 1 colher azeite" },
+                    { title: "Jantar", items: "135g Frango ou 135g Carne ou 150g Peixe ou 4 ovos + Cuscuz 110g ou Batata Doce 135g ou Macaxeira 110g + 2 colheres rasas fibras + 1 colher azeite" }
+                ]
+            },
+            {
+                name: "Kégina", age: 25, date: "02/06/2026",
+                height: "1,53m", weight: "89,9kg", neck: "40cm", waist: "100cm", hip: "124cm",
+                water: "2,5L", prot: "120g", carbo: "200g", gord: "65g", fibers: "2 colheres rasas",
+                meals: [
+                    { title: "Café da manhã", items: "2 ovos + Cuscuz 100g ou Tapioca 50g ou Pão 55g ou Batata Doce 120g ou Macaxeira 100g + 150g fruta" },
+                    { title: "Almoço", items: "135g Frango ou 135g Carne ou 150g Peixe ou 4 ovos + Cuscuz 110g ou Batata Doce 135g ou Macaxeira 110g + salada + 1 colher azeite" },
+                    { title: "Jantar", items: "135g Frango ou 135g Carne ou 150g Peixe ou 4 ovos + Cuscuz 110g ou Batata Doce 135g ou Macaxeira 110g + 2 colheres rasas fibras + 1 colher azeite" }
+                ]
+            },
+            {
+                name: "Keilha", age: 17, date: "02/06/2026",
+                height: "1,59m", weight: "87,6kg", neck: "38cm", waist: "93cm", hip: "115cm",
+                water: "2,5L", prot: "110g", carbo: "180g", gord: "60g", fibers: "2 colheres rasas",
+                meals: [
+                    { title: "Café da manhã", items: "2 ovos + Cuscuz 100g ou Tapioca 50g ou Pão 55g ou Batata Doce 120g ou Macaxeira 100g + 150g fruta" },
+                    { title: "Almoço", items: "135g Frango ou 135g Carne ou 150g Peixe ou 4 ovos + Cuscuz 110g ou Batata Doce 135g ou Macaxeira 110g + salada + 1 colher azeite" },
+                    { title: "Jantar", items: "135g Frango ou 135g Carne ou 150g Peixe ou 4 ovos + Cuscuz 110g ou Batata Doce 135g ou Macaxeira 110g + 2 colheres rasas fibras + 1 colher azeite" }
+                ]
+            },
+            {
+                name: "Júlia", age: 15, date: "02/06/2026",
+                height: "1,52m", weight: "64,9kg", neck: "33cm", waist: "83cm", hip: "101cm",
+                water: "2,5L", prot: "110g", carbo: "180g", gord: "60g", fibers: "2 colheres rasas",
+                meals: [
+                    { title: "Café da manhã", items: "2 ovos + Cuscuz 100g ou Tapioca 50g ou Pão 55g ou Batata Doce 120g ou Macaxeira 100g + 150g fruta" },
+                    { title: "Almoço", items: "135g Frango ou 135g Carne ou 150g Peixe ou 4 ovos + Cuscuz 110g ou Batata Doce 135g ou Macaxeira 110g + salada + 1 colher azeite" },
+                    { title: "Jantar", items: "135g Frango ou 135g Carne ou 150g Peixe ou 4 ovos + Cuscuz 110g ou Batata Doce 135g ou Macaxeira 110g + 2 colheres rasas fibras + 1 colher azeite" }
+                ]
+            }
+        ];
+
+        const WORKOUTS = {
+            A: {
+                focus: "Treino A – Peito, Tríceps, Ombro e Trapézio",
+                list: [
+                    { cat: "Peito", name: "1. Flexão tradicional (mãos no chão)", meta: "3x10", obs: "Movimento devagar. Corpo reto, mãos alinhadas ao peito, desça e suba controlando." },
+                    { cat: "Peito", name: "2. Floor press com halteres", meta: "3x10", obs: "Movimento devagar. Deite-se no chão, empurre os halteres para cima até quase estender os braços." },
+                    { cat: "Peito", name: "3. Squeeze press no chão", meta: "3x10", obs: "Movimento devagar. Deite-se no chão, segure dois halteres juntos sobre o peito e empurre para cima." },
+                    { cat: "Tríceps", name: "1. Tríceps francês em pé (overhead)", meta: "3x10", obs: "Movimento devagar. Halter acima da cabeça, flexione cotovelos levando atrás da cabeça." },
+                    { cat: "Tríceps", name: "2. Kickback (coice de tríceps)", meta: "3x10", obs: "Movimento devagar. Tronco inclinado, cotovelos junto ao corpo, estenda os braços para trás." },
+                    { cat: "Tríceps", name: "3. Tríceps testa no chão", meta: "3x10", obs: "Movimento devagar. Deite-se, dobre os cotovelos levando halteres em direção à testa." },
+                    { cat: "Ombro", name: "1. Elevação lateral com halteres", meta: "3x10", obs: "Movimento devagar. Eleve os braços lateralmente até a altura dos ombros, mantendo cotovelos levemente dobrados." },
+                    { cat: "Trapézio", name: "1. Encolhimento de ombros com halteres", meta: "3x10", obs: "Movimento devagar. Em pé, segure os halteres ao lado do corpo. Eleve os ombros o máximo possível." }
+                ]
+            },
+            B: {
+                focus: "Treino B – Pernas, Panturrilha e Abdômen",
+                list: [
+                    { cat: "Pernas", name: "1. Agachamento normal com halteres", meta: "3x10", obs: "Movimento devagar. Joelhos não devem ultrapassar as pontas dos pés. Não descer menos que 90 graus." },
+                    { cat: "Pernas", name: "2. Agachamento sumô com halteres", meta: "3x10", obs: "Movimento devagar. Pés bem afastados, pontas para fora. Tronco reto e firme." },
+                    { cat: "Pernas", name: "3. Afundo com halteres", meta: "3x10 (cada perna)", obs: "Movimento devagar. Dê um passo à frente, flexione os dois joelhos até formar 90 graus." },
+                    { cat: "Panturrilha", name: "1. Elevação de panturrilha em pé", meta: "3x10", obs: "Movimento devagar. Fique bem na ponta dos pés, contraindo
